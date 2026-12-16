@@ -78,6 +78,8 @@ describe('pages on the built server', () => {
     const mod = await html(site, '/software/palas-item-clear');
     expect(mod.body).toContain('4\u202f300 téléchargements');
     expect(github.requests).toContain('/modrinth/v2/project/palas-item-clear');
+    expect(mod.body).toContain('href="https://www.curseforge.com/minecraft/mc-mods/palas-item-clear"');
+    expect(mod.body).not.toContain('https://modrinth.com/mod/palas-item-clear');
     expect(github.requests.some((path) => path.startsWith('/curseforge'))).toBe(false);
     expect(mod.body).toContain('name="mc-forge"');
     expect(mod.body).toContain('value="1.21.6-1.21.8"');
