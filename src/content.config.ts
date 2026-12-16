@@ -56,6 +56,7 @@ const minecraftMod = (context: SchemaContext) =>
   ...media(context),
   kind: z.literal('minecraft-mod'),
   versionMatrix: z.string().regex(/^[\w./-]+\.json$/),
+  // Only read for the download count: the project is unlisted there and gets no new version.
   modrinth: z.url(),
   curseforge: z.url(),
   curseforgeId: z.number().int().positive().optional(),

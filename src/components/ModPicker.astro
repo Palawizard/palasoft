@@ -20,10 +20,7 @@ const t = stringsFor(locale);
 const companions = await modCompanions(entry, view);
 const stores =
   entry.data.kind === 'minecraft-mod'
-    ? [
-        { label: 'Modrinth', url: entry.data.modrinth },
-        { label: 'CurseForge', url: entry.data.curseforge },
-      ]
+    ? [{ label: 'CurseForge', url: entry.data.curseforge }]
     : [];
 ---
 
