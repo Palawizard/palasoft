@@ -59,7 +59,7 @@ export const programPage = async (entry: SoftwareEntry, locale: Locale, site: UR
       version: view.state === 'ready' ? view.release.version : undefined,
       downloadUrl: !isMod && view.state === 'ready' && view.installer !== undefined ? absolute(downloadPath(entry.id)) : undefined,
       screenshot: screenshot === undefined ? undefined : absolute(screenshot.src),
-      sameAs: [`https://github.com/${data.repo}`, ...(isMod ? [data.modrinth, data.curseforge] : [])],
+      sameAs: [`https://github.com/${data.repo}`, ...(isMod ? [data.curseforge] : [])],
       language: locale,
     }),
     breadcrumbJsonLd([
